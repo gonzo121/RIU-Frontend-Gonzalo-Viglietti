@@ -84,4 +84,9 @@ export class HeroCardList {
 
     this.visibleAmount.update((current) => Math.min(current + 5, this.heroes().length));
   }
+
+  protected isBase64Image(src?: string): boolean {
+    return src?.startsWith('data:image/') ?? false;
+  }
+
 }

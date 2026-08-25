@@ -14,7 +14,11 @@ describe('FranchiseChip', () => {
     fixture = TestBed.createComponent(FranchiseChip);
     component = fixture.componentInstance;
 
-    fixture.componentRef.setInput('franchise', 'DC Comics');
+    fixture.componentRef.setInput('franchise', {
+      name: 'DC Comics',
+      icon: 'assets/franchise/dc.webp',
+      id: 1
+    });
     fixture.detectChanges();
   });
 
@@ -28,12 +32,12 @@ describe('FranchiseChip', () => {
 
     expect(icon).toBeTruthy();
     expect(span).toBeTruthy();
-    expect(icon.getAttribute('src')).toBe('assets/franchise/dc.png');
+    expect(icon.getAttribute('src')).toBe('assets/franchise/dc.webp');
     expect(span.textContent?.trim()).toBe('DC Comics');
   });
 
-  it('should display a chip with - if no franchise name given', () => {
-    fixture.componentRef.setInput('franchise', '');
+  it('should display a chip with - if no franchise icon and name given', () => {
+    fixture.componentRef.setInput('franchise', {});
 
     fixture.detectChanges();
 

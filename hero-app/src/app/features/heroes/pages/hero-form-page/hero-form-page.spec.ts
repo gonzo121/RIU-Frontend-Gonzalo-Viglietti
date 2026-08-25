@@ -7,6 +7,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { LoadingService } from '../../../../core/services/loading.service';
 import { By } from '@angular/platform-browser';
 import { HeroForm } from '../../components/hero-form/hero-form';
+import { FRANCHISES } from '../../data/franchise.data';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 describe('HeroFormPage', () => {
   let component: HeroFormPage;
@@ -35,11 +37,17 @@ describe('HeroFormPage', () => {
     };
   };
 
+  let snackBarMock: {
+    open: jest.Mock;
+  }
+
+  const dcFranchise = Object.values(FRANCHISES)[0];
+
   const hero: Hero = {
     id: 1,
     name: 'Batman',
     realName: 'Bruce Wayne',
-    franchise: 'DC Comics',
+    franchise: dcFranchise,
     description: 'The Dark Knight',
     superPowers: [],
     age: 40,
@@ -51,7 +59,7 @@ describe('HeroFormPage', () => {
   const createHero: CreateHero = {
     name: 'Superman',
     realName: 'Clark Kent',
-    franchise: 'DC Comics',
+    franchise: dcFranchise,
     description: 'Man of Steel',
     superPowers: [],
     age: 35,
@@ -86,6 +94,10 @@ describe('HeroFormPage', () => {
       }),
     };
 
+    snackBarMock = {
+      open: jest.fn(),
+    }
+
     await TestBed.configureTestingModule({
       imports: [HeroFormPage],
       providers: [
@@ -105,6 +117,10 @@ describe('HeroFormPage', () => {
           provide: LoadingService,
           useValue: loadingServiceMock,
         },
+        {
+          provide: MatSnackBar,
+          useValue: snackBarMock
+        }
       ],
     }).compileComponents();
   });
@@ -238,4 +254,33 @@ describe('HeroFormPage', () => {
     expect(component['isViewMode']()).toBe(false);
     expect(routerMock.navigate).toHaveBeenCalledWith(['/heroes', 1, 'edit']);
   });
+
+  it('should show error message when error is an Error instance', () => {
+    createComponent();
+
+    component['showError'](new Error('Ya existe un héroe con ese nombre y nombre real'));
+
+    expect(snackBarMock.open).toHaveBeenCalledWith(
+      'Ya existe un héroe con ese nombre y nombre real',
+      'Cerrar',
+      {
+        duration: 4000,
+      }
+    )
+  });
+
+  it('should show default error message when error is not an Error instance', () => {
+    createComponent();
+
+    component['showError']('Unexpected error');
+
+    expect(snackBarMock.open).toHaveBeenCalledWith(
+      'Ocurrió un error inesperado',
+      'Cerrar',
+      {
+        duration: 4000,
+      },
+    )
+  });
+  
 });

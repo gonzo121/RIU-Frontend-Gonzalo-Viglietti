@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SUPER_POWERS } from '../../data/powers.data';
-import { SuperHeroPower, CreateHero, Hero } from '../../models/hero.model';
+import { SuperHeroPower, CreateHero, Hero, Franchise } from '../../models/hero.model';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,6 +12,8 @@ import { UppercaseDirective } from '../../../../shared/directives/uppercase.dire
 import { FranchiseChip } from '../../../../shared/ui/franchise-chip/franchise-chip';
 import { SuperPowerChip } from '../../../../shared/ui/super-power-chip/super-power-chip';
 import { NgOptimizedImage } from '@angular/common';
+import { FRANCHISES } from '../../data/franchise.data';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-hero-form',
@@ -44,16 +46,23 @@ export class HeroForm {
 
   protected readonly superPowers = Object.values(SUPER_POWERS);
 
-  protected readonly franchises = ['Marvel Comics', 'DC Comics'];
+  protected readonly franchises = Object.values(FRANCHISES);
 
   private readonly allowedIconTypes = ['image/png', 'image/webp'];
 
   private readonly maxIconSize = 2 * 1024 * 1024;
 
+  protected readonly isEditMode = computed(() => {
+    return this.hero() !== undefined && !this.viewMode();
+  })
+
   protected readonly heroForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
     realName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
-    franchise: ['', [Validators.required]],
+    franchise: this.fb.control<Franchise | null>(
+      null,
+      Validators.required
+    ),
     description: ['', [Validators.required, Validators.maxLength(500)]],
     superPowers: [[] as SuperHeroPower[], Validators.required],
     age: [1, [Validators.required, Validators.min(1)]],
@@ -61,6 +70,18 @@ export class HeroForm {
     fromEarth: [true],
     icon: [''],
   });
+
+  protected readonly icon = toSignal(
+    this.heroForm.controls.icon.valueChanges,
+    {
+      initialValue: this.heroForm.controls.icon.value,
+    }
+  );
+
+  protected readonly isBase64IMG = computed(() => 
+    this.icon().startsWith('data:image/')
+  )
+
 
   private readonly heroEffect = effect(() => {
     const hero = this.hero();
@@ -76,10 +97,6 @@ export class HeroForm {
       this.heroForm.enable();
     }
   });
-
-  protected get isEditMode(): boolean {
-    return this.hero() !== undefined && !this.viewMode();
-  }
 
   protected onIconSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -123,7 +140,7 @@ export class HeroForm {
 
     const formValue = this.heroForm.getRawValue();
 
-    if (this.isEditMode) {
+    if (this.isEditMode()) {
       this.updateHero(formValue);
       return;
     }
@@ -142,4 +159,5 @@ export class HeroForm {
   protected cancel(): void {
     this.cancelRequested.emit();
   }
+
 }

@@ -4,16 +4,16 @@ import { computed, Injectable, signal } from '@angular/core';
   providedIn: 'root',
 })
 export class LoadingService {
-  private readonly pendingOperatios = signal(0);
+  private readonly pendingOperations = signal(0);
 
-  readonly isLoading = computed(() => this.pendingOperatios() > 0);
+  readonly isLoading = computed(() => this.pendingOperations() > 0);
 
   show(): void {
-    this.pendingOperatios.update((value) => value + 1);
+    this.pendingOperations.update((value) => value + 1);
   }
 
   hide(): void {
-    this.pendingOperatios.update((value) => Math.max(0, value - 1));
+    this.pendingOperations.update((value) => Math.max(0, value - 1));
   }
 
   async run<T>(operation: () => T | Promise<T>, minDuration = 0): Promise<T> {

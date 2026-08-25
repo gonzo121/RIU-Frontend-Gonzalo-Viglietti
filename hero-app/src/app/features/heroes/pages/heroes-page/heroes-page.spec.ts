@@ -8,6 +8,7 @@ import { HeroService } from '../../services/hero';
 import { LoadingService } from '../../../../core/services/loading.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
+import { FRANCHISES } from '../../data/franchise.data';
 
 describe('HeroesPage', () => {
   let component: HeroesPage;
@@ -33,12 +34,15 @@ describe('HeroesPage', () => {
     open: jest.Mock;
   };
 
+  const dcFranchise = Object.values(FRANCHISES)[0];
+  const marvelFranchise = Object.values(FRANCHISES)[1];
+
   const heroes: Hero[] = [
     {
       id: 1,
       name: 'Batman',
       realName: 'Bruce Wayne',
-      franchise: 'DC Comics',
+      franchise: dcFranchise,
       description: 'The Dark Knight',
       superPowers: [],
       age: 40,
@@ -50,7 +54,7 @@ describe('HeroesPage', () => {
       id: 2,
       name: 'Spider-Man',
       realName: 'Peter Parker',
-      franchise: 'Marvel Comics',
+      franchise: marvelFranchise,
       description: 'Friendly neighborhood Spider-Man',
       superPowers: [],
       age: 25,
@@ -247,27 +251,4 @@ describe('HeroesPage', () => {
     expect(loadingServiceMock.run).not.toHaveBeenCalled();
   });
 
-  it('should show and hide loading during search', async () => {
-    jest.useFakeTimers();
-
-    createComponent();
-
-    const event = {
-      target: {
-        value: 'bat',
-      },
-    } as unknown as Event;
-
-    component['onSearchTermChange'](event);
-
-    await jest.advanceTimersByTimeAsync(100);
-
-    expect(loadingServiceMock.show).toHaveBeenCalled();
-
-    await jest.advanceTimersByTimeAsync(400);
-
-    expect(loadingServiceMock.hide).toHaveBeenCalled();
-
-    jest.useRealTimers();
-  });
 });

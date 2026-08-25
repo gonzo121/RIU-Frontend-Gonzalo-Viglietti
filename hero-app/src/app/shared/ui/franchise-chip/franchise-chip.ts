@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatChipsModule } from '@angular/material/chips';
+import { Franchise } from '../../../features/heroes/models/hero.model';
 
 @Component({
   selector: 'app-franchise-chip',
@@ -13,5 +14,5 @@ import { MatChipsModule } from '@angular/material/chips';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FranchiseChip {
-  readonly franchise = input.required<string>();
+  readonly franchise = input.required<Franchise>();
 }

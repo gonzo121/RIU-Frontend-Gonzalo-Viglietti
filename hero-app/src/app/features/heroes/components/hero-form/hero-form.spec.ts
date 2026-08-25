@@ -5,6 +5,7 @@ import { FormGroup, FormGroupDirective } from '@angular/forms';
 import { SUPER_POWERS } from '../../data/powers.data';
 import { CreateHero, Hero } from '../../models/hero.model';
 import { By } from '@angular/platform-browser';
+import { FRANCHISES } from '../../data/franchise.data';
 
 describe('HeroForm', () => {
   let component: HeroForm;
@@ -13,10 +14,12 @@ describe('HeroForm', () => {
 
   const superPower = Object.values(SUPER_POWERS)[0];
 
+  const franchise = Object.values(FRANCHISES)[0];
+
   const validHero: CreateHero = {
     name: 'Batman',
     realName: 'Bruce Wayne',
-    franchise: 'DC Comics',
+    franchise: franchise,
     description: 'The Dark Knight',
     superPowers: [superPower],
     age: 40,
@@ -60,7 +63,7 @@ describe('HeroForm', () => {
     expect(form.getRawValue()).toEqual({
       name: '',
       realName: '',
-      franchise: '',
+      franchise: null,
       description: '',
       superPowers: [],
       age: 1,
@@ -267,5 +270,43 @@ describe('HeroForm', () => {
     input.dispatchEvent(new Event('change', { bubbles: true }));
 
     expect(form.get('icon')?.hasError('fileTooLarge')).toBe(true);
+  });
+
+  it('should load a valid icon file', () => {
+    createComponent();
+
+    const file = new File(['image'], 'batman.png', {
+      type: 'image/png',
+    });
+
+    const input: HTMLInputElement =
+      fixture.nativeElement.querySelector('input[type="file"]');
+
+    Object.defineProperty(input, 'files', {
+      value: [file],
+      configurable: true,
+    });
+
+    const mockFileReader = {
+      result: 'data:image/png;base64,test-image',
+      onload: null as (() => void) | null,
+      readAsDataURL: jest.fn(),
+    };
+
+    jest
+      .spyOn(globalThis, 'FileReader')
+      .mockImplementation(() => mockFileReader as unknown as FileReader);
+
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+
+    expect(mockFileReader.readAsDataURL).toHaveBeenCalledWith(file);
+
+    mockFileReader.onload?.();
+
+    expect(form.get('icon')?.value).toBe(
+      'data:image/png;base64,test-image',
+    );
+
+    expect(form.get('icon')?.dirty).toBe(true);
   });
 });

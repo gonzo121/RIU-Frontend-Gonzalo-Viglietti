@@ -43,12 +43,14 @@ El proyecto fue desarrollado utilizando las siguientes tecnologías principales:
 | Prettier            |                                                  3.9.6 |
 | Docker              |           Utilizado para la ejecución de la aplicación |
 | Docker Compose      |         Utilizado para construir y levantar el entorno |
+| Nginx               |               Servidor web para la build de producción |
+
 
 Para las versiones exactas de las dependencias consultar `package.json` y `pnpm-lock.yaml`.
 
 ## Ejecución con Docker
 
-La forma recomendada de ejecutar la aplicación es mediante **Docker Compose**.
+El proyecto incluye configuraciones Docker separadas para **desarrollo** y **producción**.
 
 ### Requisitos
 
@@ -57,13 +59,77 @@ Es necesario tener instalados:
 * Docker
 * Docker Compose
 
-### Construir y ejecutar la aplicación
+### Entorno de desarrollo
+
+El entorno de desarrollo utiliza Node.js y el servidor de desarrollo de Angular (`ng serve`).
 
 Desde la raíz del proyecto ejecutar:
 
 ```bash
-docker compose up --build
+docker compose -f docker-compose.dev.yml up --build
 ```
+
+La aplicación estará disponible en:
+
+```text
+http://localhost:4200
+```
+
+Este entorno está orientado al desarrollo local y permite trabajar utilizando el servidor de desarrollo de Angular.
+
+Para detener los contenedores:
+
+```bash
+docker compose -f docker-compose.dev.yml down
+```
+
+### Entorno de producción
+
+El entorno de producción utiliza un **Docker multi-stage build**.
+
+La construcción se divide en dos etapas:
+
+1. Una imagen de Node.js instala las dependencias y genera la build optimizada de Angular mediante `pnpm build`.
+2. Los archivos estáticos generados en `dist/` se copian a una imagen liviana de **Nginx**, que se encarga de servir la aplicación.
+
+De esta forma, la imagen final de producción no contiene Node.js, Angular CLI ni las dependencias utilizadas únicamente durante la compilación.
+
+Para construir y levantar la aplicación en modo producción:
+
+```bash
+docker compose -f docker-compose.prod.yml up --build
+```
+
+La aplicación estará disponible en:
+
+```text
+http://localhost:4200
+```
+
+Nginx está configurado para soportar correctamente el routing de la SPA, redirigiendo las rutas que no corresponden a archivos estáticos hacia `index.html`, permitiendo que Angular Router resuelva la navegación.
+
+Para detener los contenedores:
+
+```bash
+docker compose -f docker-compose.prod.yml down
+```
+
+### Estructura Docker
+
+```text
+docker/
+├── Dockerfile.dev
+├── Dockerfile.prod
+└── nginx.conf
+
+docker-compose.dev.yml
+docker-compose.prod.yml
+```
+
+`Dockerfile.dev` está orientado al desarrollo local mediante `ng serve`.
+
+`Dockerfile.prod` utiliza una construcción multi-stage y sirve la build final utilizando Nginx.
+
 
 ## Ejecución local para desarrollo
 

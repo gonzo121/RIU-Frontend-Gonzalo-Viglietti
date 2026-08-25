@@ -44,12 +44,13 @@ export class HeroFormPage implements OnInit {
 
   protected async createHero(hero: CreateHero): Promise<void> {
     try{
-      await this.loadingService.run(
-        () => this.heroService.createHero(hero), 
-        400
-      );
+      await this.loadingService.run(async () => {
+        this.heroService.createHero(hero);
 
-      this.router.navigate(['/heroes']);
+        this.showSuccessOperation('Héroe creado correctamente');
+
+        this.router.navigate(['/heroes']);
+      });
 
     } catch(error) {
       this.showError(error)
@@ -65,12 +66,16 @@ export class HeroFormPage implements OnInit {
     };
 
     try{
-      await this.loadingService.run(
-        () => this.heroService.updateHero(updateHero), 
-        400
+      await this.loadingService.run(async () => {
+          this.heroService.updateHero(updateHero);
+          
+          this.showSuccessOperation('Héroe modificado correctamente');
+
+          await this.router.navigate(['/heroes']);
+        }
       );
 
-      this.router.navigate(['/heroes']);
+
     } catch(error) {
       this.showError(error);
     }
@@ -96,4 +101,11 @@ export class HeroFormPage implements OnInit {
       duration: 4000,
     });
   }
+
+    private showSuccessOperation(message: string): void {
+      this.snackBar.open(message, 'Cerrar', {
+        duration: 4000,
+      });
+    }
+
 }

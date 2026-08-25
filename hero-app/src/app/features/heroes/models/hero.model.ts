@@ -2,7 +2,7 @@ export interface Hero {
   id: number;
   name: string;
   realName: string;
-  franchise: string;
+  franchise: Franchise | null;
   description: string;
   superPowers: SuperHeroPower[];
   age: number;
@@ -12,6 +12,12 @@ export interface Hero {
 }
 
 export interface SuperHeroPower {
+  id: number;
+  name: string;
+  icon?: string;
+}
+
+export interface Franchise {
   id: number;
   name: string;
   icon?: string;

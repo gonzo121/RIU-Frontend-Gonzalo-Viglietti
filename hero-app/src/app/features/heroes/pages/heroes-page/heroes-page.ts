@@ -15,6 +15,7 @@ import {
 } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { LoadingService } from '../../../../core/services/loading.service';
 import { NgOptimizedImage } from '@angular/common';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-heroes-page',
@@ -27,7 +28,7 @@ import { NgOptimizedImage } from '@angular/common';
     MatAnchor,
     MatButtonModule,
     MatDialogModule,
-    NgOptimizedImage
+    NgOptimizedImage,
   ],
   templateUrl: './heroes-page.html',
   styleUrl: './heroes-page.scss',
@@ -37,6 +38,7 @@ export class HeroesPage {
   private readonly dialog = inject(MatDialog);
   private readonly heroService = inject(HeroService);
   private readonly loadingService = inject(LoadingService);
+  private readonly snackBar = inject(MatSnackBar);
 
   private readonly router = inject(Router);
 
@@ -81,7 +83,17 @@ export class HeroesPage {
     dialogRef.afterClosed().subscribe(async (confirmed) => {
       if (!confirmed) return;
 
+      this.showSuccessOperation('Héroe borrado correctamente');
       await this.loadingService.run(() => this.heroService.deleteHero(hero.id), 400);
+
     });
   }
+
+  private showSuccessOperation(message: string): void {
+    this.snackBar.open(message, 'Cerrar', {
+      duration: 4000,
+    });
+  }
+
+  
 }

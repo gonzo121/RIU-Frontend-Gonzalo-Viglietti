@@ -84,7 +84,7 @@ export class HeroTable {
       { length: this.totalPages() },
       (_, index) => index
     )
-  )
+  );
 
   protected async onPageChange(event: PageEvent): Promise<void> {
     await this.loadingService.run(() => {
@@ -95,6 +95,10 @@ export class HeroTable {
 
   protected goToPage(pageIndex: number): void {
     this.pageIndex.set(pageIndex);
+  }
+
+  protected isBase64Image(src?: string): boolean {
+    return src?.startsWith('data:image/') ?? false;
   }
 
 }
