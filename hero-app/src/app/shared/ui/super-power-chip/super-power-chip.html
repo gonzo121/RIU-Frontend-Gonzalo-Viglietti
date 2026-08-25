@@ -2,7 +2,7 @@
   <span>
     <span class="icon-container">
       @if (superPower().icon) {
-        <img [src]="superPower().icon" [alt]="superPower().name" class="super-power-icon" />
+        <img [ngSrc]="superPower().icon!"  width="15" height="15" [alt]="superPower().name" class="super-power-icon" />
       }
     </span>
     <span class="power-name">

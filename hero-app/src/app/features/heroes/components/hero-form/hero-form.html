@@ -146,7 +146,7 @@
     </button>
 
     @if (heroForm.controls.icon.value) {
-      <img [src]="heroForm.controls.icon.value" alt="Logo de Héroe" class="hero-icon-preview" />
+      <img [ngSrc]="heroForm.controls.icon.value" width="48" height="48" alt="Logo de Héroe" class="hero-icon-preview" />
     }
 
     @if (heroForm.controls.icon.hasError('invalidFileType')) {

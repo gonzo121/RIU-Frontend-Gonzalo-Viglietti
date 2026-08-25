@@ -18,6 +18,7 @@ import { Hero } from '../../models/hero.model';
 import { SuperPowerChip } from '../../../../shared/ui/super-power-chip/super-power-chip';
 import { UppercaseDirective } from '../../../../shared/directives/uppercase.directive';
 import { LoadingService } from '../../../../core/services/loading.service';
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
   selector: 'app-hero-card-list',
@@ -28,6 +29,7 @@ import { LoadingService } from '../../../../core/services/loading.service';
     MatChipsModule,
     SuperPowerChip,
     UppercaseDirective,
+    NgOptimizedImage,
   ],
   templateUrl: './hero-card-list.html',
   styleUrl: './hero-card-list.scss',
@@ -62,7 +64,7 @@ export class HeroCardList {
         }
       },
       {
-        rootMargin: '100px',
+        rootMargin: '200px',
       },
     );
 

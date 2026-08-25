@@ -3,7 +3,7 @@
     <mat-card class="hero-card">
       <mat-card-header>
         @if (hero.icon) {
-          <img mat-card-avatar [alt]="hero.name" [src]="hero.icon" class="hero-icon" />
+          <img mat-card-avatar [alt]="hero.name"  width="32" height="18" [ngSrc]="hero.icon" class="hero-icon" />
         } @else {
           <div mat-card-avatar class="hero-avatar">
             {{ hero.name.charAt(0) }}
@@ -21,11 +21,11 @@
         <div class="franchise-icon">
           @switch (hero.franchise) {
             @case ('Marvel Comics') {
-              <img src="assets/franchise/marvel.png" alt="Marvel Comics" class="franchise-logo" />
+              <img ngSrc="assets/franchise/marvel.png"  width="96" height="48" alt="Marvel Comics" class="franchise-logo" />
             }
 
             @case ('DC Comics') {
-              <img src="assets/franchise/dc.png" alt="DC Comics" class="franchise-logo" />
+              <img ngSrc="assets/franchise/dc.png" width="96" height="48" alt="DC Comics" class="franchise-logo" />
             }
 
             @default {

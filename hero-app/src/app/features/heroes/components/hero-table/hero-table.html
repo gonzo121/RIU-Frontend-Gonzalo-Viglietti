@@ -7,7 +7,7 @@
         <th mat-header-cell *matHeaderCellDef></th>
         <td mat-cell *matCellDef="let hero">
           @if (hero.icon) {
-            <img [src]="hero.icon" [alt]="hero.name" class="hero-icon" />
+            <img [ngSrc]="hero.icon" width="30" height="30" alt="hero.name" class="hero-icon" />
           } @else {
             {{ '-' }}
           }
@@ -103,12 +103,46 @@
     </table>
   </div>
 
-  <mat-paginator
-    [length]="heroes().length"
-    [pageSize]="pageSize()"
-    [pageIndex]="pageIndex()"
-    [pageSizeOptions]="[5, 10, 20]"
-    (page)="onPageChange($event)"
-  >
-  </mat-paginator>
+  <div class="paginator-container">
+
+
+    <mat-paginator
+      [length]="heroes().length"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [pageSizeOptions]="[5, 10, 20]"
+      [showFirstLastButtons]="true"
+      (page)="onPageChange($event)"
+    >
+    </mat-paginator>
+
+    <div class="page-picker-container">
+      <span>Página:</span>
+
+      <mat-form-field 
+        class="page-picker"
+        appearance="outline"
+      >
+      
+        <mat-select
+          [value]="pageIndex()"
+          (selectionChange)="goToPage($event.value)"
+        >
+          @for (page of pageOptions(); track page) {
+            <mat-option [value]="page">
+              {{ page + 1 }}
+            </mat-option>
+          }
+
+        </mat-select>
+
+      </mat-form-field>
+
+    </div>
+
+
+
+  </div>
+
+
 </div>

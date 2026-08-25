@@ -4,6 +4,6 @@ coverage
 .angular
 .git
 .gitignore
-./docker/
+# ./docker/
 docker-compose.yml
 README.md

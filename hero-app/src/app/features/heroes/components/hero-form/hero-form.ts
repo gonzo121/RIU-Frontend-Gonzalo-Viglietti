@@ -11,6 +11,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { UppercaseDirective } from '../../../../shared/directives/uppercase.directive';
 import { FranchiseChip } from '../../../../shared/ui/franchise-chip/franchise-chip';
 import { SuperPowerChip } from '../../../../shared/ui/super-power-chip/super-power-chip';
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
   selector: 'app-hero-form',
@@ -25,6 +26,7 @@ import { SuperPowerChip } from '../../../../shared/ui/super-power-chip/super-pow
     UppercaseDirective,
     SuperPowerChip,
     FranchiseChip,
+    NgOptimizedImage,
   ],
   templateUrl: './hero-form.html',
   styleUrl: './hero-form.scss',

@@ -14,6 +14,7 @@ import {
   ConfirmDialogData,
 } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { LoadingService } from '../../../../core/services/loading.service';
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
   selector: 'app-heroes-page',
@@ -26,6 +27,7 @@ import { LoadingService } from '../../../../core/services/loading.service';
     MatAnchor,
     MatButtonModule,
     MatDialogModule,
+    NgOptimizedImage
   ],
   templateUrl: './heroes-page.html',
   styleUrl: './heroes-page.scss',

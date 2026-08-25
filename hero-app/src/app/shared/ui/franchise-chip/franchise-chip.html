@@ -2,14 +2,14 @@
   <span class="franchise-content">
     @switch (franchise()) {
       @case ('Marvel Comics') {
-        <img src="assets/franchise/marvel.png" alt="Marvel Comics" class="franchise-logo" />
+        <img ngSrc="assets/franchise/marvel.png" width="32" height="18" alt="Marvel Comics" class="franchise-logo" />
         <span class="franchise-name">
           {{ franchise() }}
         </span>
       }
 
       @case ('DC Comics') {
-        <img src="assets/franchise/dc.png" alt="DC Comics" class="franchise-logo" />
+        <img ngSrc="assets/franchise/dc.png" width="32" height="18" alt="DC Comics" class="franchise-logo" />
         <span class="franchise-name">
           {{ franchise() }}
         </span>
