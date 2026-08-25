@@ -68,7 +68,7 @@ export class HeroCardList {
 
     observer.observe(sentinel.nativeElement);
 
-    onCleanup(() => observer.disconnect);
+    onCleanup(() => observer.disconnect());
   });
 
   private readonly resetScrollEffect = effect(() => {
@@ -78,7 +78,7 @@ export class HeroCardList {
   });
 
   private loadMore(): void {
-    if (!this.hasMoreHeroes) return;
+    if (!this.hasMoreHeroes()) return;
 
     this.visibleAmount.update((current) => Math.min(current + 5, this.heroes().length));
   }

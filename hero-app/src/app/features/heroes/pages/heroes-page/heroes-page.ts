@@ -14,8 +14,6 @@ import {
   ConfirmDialogData,
 } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { LoadingService } from '../../../../core/services/loading.service';
-import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { debounceTime, defer, distinctUntilChanged, finalize, switchMap, tap, timer } from 'rxjs';
 
 @Component({
   selector: 'app-heroes-page',
@@ -41,31 +39,6 @@ export class HeroesPage {
   private readonly router = inject(Router);
 
   protected readonly searchTerm = signal('');
-
-  private readonly searchTerm$ = toObservable(this.searchTerm);
-
-  constructor() {
-    this.searchTerm$
-      .pipe(
-        debounceTime(100),
-        distinctUntilChanged(),
-        switchMap((value) => {
-          return defer(() => {
-            this.loadingService.show();
-            return timer(400).pipe(
-              tap(() => {
-                this.searchTerm.set(value);
-              }),
-              finalize(() => {
-                this.loadingService.hide();
-              }),
-            );
-          });
-        }),
-        takeUntilDestroyed(),
-      )
-      .subscribe();
-  }
 
   protected readonly heroes = computed(() => {
     const term = this.searchTerm();
