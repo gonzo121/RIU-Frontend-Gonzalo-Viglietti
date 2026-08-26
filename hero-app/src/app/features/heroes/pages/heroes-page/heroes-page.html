@@ -2,7 +2,7 @@
   <header class="page-header">
     <div>
       <h1>
-        <img src="assets/super-hero.png" [alt]="'Super Hero'" class="title-icon" /> Super Héroes
+        <img ngSrc="assets/super-hero.png" width="50" height="50" alt="'Super Hero'" priority class="title-icon" /> Super Héroes
       </h1>
       <p>Administración de la base de datos de super héroes</p>
     </div>
@@ -12,7 +12,6 @@
         <mat-icon matPrefix>search</mat-icon>
 
         <input
-          #searchInput
           matInput
           type="search"
           [value]="searchTerm()"

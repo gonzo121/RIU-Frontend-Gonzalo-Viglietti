@@ -21,12 +21,12 @@
 
     <div>
       <h1>
-        {{ isEditMode ? 'Editar héroe' : 'Agregar héroe' }}
+        {{ isEditMode() ? 'Editar héroe' : 'Agregar héroe' }}
       </h1>
 
       <p>
         {{
-          isEditMode
+          isEditMode()
             ? 'Modificá la información del superhéroe'
             : 'Completá la información del nuevo superhéroe'
         }}
@@ -145,10 +145,13 @@
       Cargar logo del héroe
     </button>
 
-    @if (heroForm.controls.icon.value) {
-      <img [src]="heroForm.controls.icon.value" alt="Logo de Héroe" class="hero-icon-preview" />
-    }
-
+    @if (icon()) {
+      @if(!isBase64IMG()){
+        <img [ngSrc]="icon()" width="48" height="48" alt="Logo de Héroe" class="hero-icon-preview" />
+      } @else {
+        <img [src]="icon()" width="48" height="48" alt="Logo de Héroe" class="hero-icon-preview" />
+      }
+    } 
     @if (heroForm.controls.icon.hasError('invalidFileType')) {
       <mat-error> Solo se permiten imágenes png o webp. </mat-error>
     }
@@ -163,10 +166,10 @@
 
       <button mat-flat-button type="submit">
         <mat-icon>
-          {{ isEditMode ? 'save' : 'add' }}
+          {{ isEditMode() ? 'save' : 'add' }}
         </mat-icon>
 
-        {{ isEditMode ? 'Guardar cambios' : 'Agregar héroe' }}
+        {{ isEditMode() ? 'Guardar cambios' : 'Agregar héroe' }}
       </button>
     </div>
   }

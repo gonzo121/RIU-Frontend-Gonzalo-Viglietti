@@ -14,8 +14,8 @@ import {
   ConfirmDialogData,
 } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { LoadingService } from '../../../../core/services/loading.service';
-import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { debounceTime, defer, distinctUntilChanged, finalize, switchMap, tap, timer } from 'rxjs';
+import { NgOptimizedImage } from '@angular/common';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-heroes-page',
@@ -28,6 +28,7 @@ import { debounceTime, defer, distinctUntilChanged, finalize, switchMap, tap, ti
     MatAnchor,
     MatButtonModule,
     MatDialogModule,
+    NgOptimizedImage,
   ],
   templateUrl: './heroes-page.html',
   styleUrl: './heroes-page.scss',
@@ -37,35 +38,11 @@ export class HeroesPage {
   private readonly dialog = inject(MatDialog);
   private readonly heroService = inject(HeroService);
   private readonly loadingService = inject(LoadingService);
+  private readonly snackBar = inject(MatSnackBar);
 
   private readonly router = inject(Router);
 
   protected readonly searchTerm = signal('');
-
-  private readonly searchTerm$ = toObservable(this.searchTerm);
-
-  constructor() {
-    this.searchTerm$
-      .pipe(
-        debounceTime(100),
-        distinctUntilChanged(),
-        switchMap((value) => {
-          return defer(() => {
-            this.loadingService.show();
-            return timer(400).pipe(
-              tap(() => {
-                this.searchTerm.set(value);
-              }),
-              finalize(() => {
-                this.loadingService.hide();
-              }),
-            );
-          });
-        }),
-        takeUntilDestroyed(),
-      )
-      .subscribe();
-  }
 
   protected readonly heroes = computed(() => {
     const term = this.searchTerm();
@@ -106,7 +83,17 @@ export class HeroesPage {
     dialogRef.afterClosed().subscribe(async (confirmed) => {
       if (!confirmed) return;
 
+      this.showSuccessOperation('Héroe borrado correctamente');
       await this.loadingService.run(() => this.heroService.deleteHero(hero.id), 400);
+
     });
   }
+
+  private showSuccessOperation(message: string): void {
+    this.snackBar.open(message, 'Cerrar', {
+      duration: 4000,
+    });
+  }
+
+  
 }

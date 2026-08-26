@@ -59,7 +59,8 @@
       }
 
       .hero-icon {
-        height: 30px;
+        height: 32px;
+        width: 32px;
       }
 
       .franchise-chip {
@@ -75,7 +76,7 @@
 
           .franchise-logo {
             width: auto;
-            height: 18px;
+            height: 32px;
             max-width: 32px;
             object-fit: contain;
             flex-shrink: 0;
@@ -109,36 +110,53 @@
       }
     }
 
-    mat-paginator {
-      flex: 0 0 auto;
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
-      background: white;
-      z-index: 2;
-    }
-  }
-}
 
-@media (max-width: 768px) {
-  table {
-    min-width: 800px;
-  }
+      mat-paginator {
+        flex: 0 0 auto;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        background: white;
+        z-index: 2;
+      }
 
-  .table-scroll {
-    overflow: auto;
-  }
 
-  mat-paginator {
-    position: sticky;
-    bottom: 0;
-
-    width: 100%;
-
-    background: white;
-
-    z-index: 10;
   }
 }
 
 table {
   width: 100%;
+}
+
+.paginator-container {
+  display: flex; 
+  justify-content: flex-end;
+  align-items: baseline;
+
+  .page-picker-container{
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+
+    .page-picker{
+      width: 5rem;
+      margin-right: 1rem;
+
+      ::ng-deep .mat-mdc-text-field-wrapper {
+        height: 40px;
+      }
+
+      ::ng-deep .mat-mdc-select-value {
+        font-size: 12px;
+      }
+
+
+      ::ng-deep .mat-mdc-form-field-infix {
+        min-height: 40px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+    }
+
+  }
+
 }

@@ -2,8 +2,10 @@
   @for (hero of visibleHeroes(); track hero.id) {
     <mat-card class="hero-card">
       <mat-card-header>
-        @if (hero.icon) {
-          <img mat-card-avatar [alt]="hero.name" [src]="hero.icon" class="hero-icon" />
+        @if (hero.icon && !isBase64Image(hero.icon)) {
+            <img mat-card-avatar [alt]="hero.name"  width="48" height="48" [ngSrc]="hero.icon" priority class="hero-icon" />
+          } @else if(isBase64Image(hero.icon)){
+            <img mat-card-avatar [alt]="hero.name"  width="48" height="48" [src]="hero.icon" priority class="hero-icon" />          
         } @else {
           <div mat-card-avatar class="hero-avatar">
             {{ hero.name.charAt(0) }}
@@ -19,18 +21,10 @@
         </mat-card-subtitle>
 
         <div class="franchise-icon">
-          @switch (hero.franchise) {
-            @case ('Marvel Comics') {
-              <img src="assets/franchise/marvel.png" alt="Marvel Comics" class="franchise-logo" />
-            }
-
-            @case ('DC Comics') {
-              <img src="assets/franchise/dc.png" alt="DC Comics" class="franchise-logo" />
-            }
-
-            @default {
+          @if (hero.franchise) {
+            <img [ngSrc]="hero.franchise.icon!"  width="48" height="48" [alt]="hero.franchise.name!" class="franchise-logo" />
+          } @else {
               {{ '-' }}
-            }
           }
         </div>
       </mat-card-header>

@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HeroCardList } from './hero-card-list';
 import { Hero } from '../../models/hero.model';
+import { FRANCHISES } from '../../data/franchise.data';
 
 describe('HeroCardList', () => {
   let component: HeroCardList;
@@ -37,11 +38,13 @@ describe('HeroCardList', () => {
     );
   };
 
+  const dcFranchise = Object.values(FRANCHISES)[0];
+
   const createHero = (id: number): Hero => ({
     id,
     name: `Hero ${id}`,
     realName: `Real name ${id}`,
-    franchise: 'DC Comics',
+    franchise: dcFranchise,
     description: `Description ${id}`,
     superPowers: [],
     age: 30,

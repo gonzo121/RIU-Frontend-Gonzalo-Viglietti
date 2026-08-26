@@ -19,6 +19,9 @@ import { SuperPowerChip } from '../../../../shared/ui/super-power-chip/super-pow
 import { UppercaseDirective } from '../../../../shared/directives/uppercase.directive';
 import { FranchiseChip } from '../../../../shared/ui/franchise-chip/franchise-chip';
 import { LoadingService } from '../../../../core/services/loading.service';
+import { MatSelect, MatSelectModule } from "@angular/material/select";
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
   selector: 'app-hero-table',
@@ -33,7 +36,11 @@ import { LoadingService } from '../../../../core/services/loading.service';
     SuperPowerChip,
     UppercaseDirective,
     FranchiseChip,
-  ],
+    MatSelect,
+    MatFormFieldModule,
+    MatSelectModule,
+    NgOptimizedImage,
+],
   templateUrl: './hero-table.html',
   styleUrl: './hero-table.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -68,10 +75,30 @@ export class HeroTable {
     return this.heroes().slice(start, end);
   });
 
+  protected readonly totalPages = computed(() => 
+    Math.ceil(this.heroes().length / this.pageSize())
+  );
+
+  protected readonly pageOptions = computed(() => 
+    Array.from(
+      { length: this.totalPages() },
+      (_, index) => index
+    )
+  );
+
   protected async onPageChange(event: PageEvent): Promise<void> {
     await this.loadingService.run(() => {
       this.pageIndex.set(event.pageIndex);
       this.pageSize.set(event.pageSize);
     }, 200);
   }
+
+  protected goToPage(pageIndex: number): void {
+    this.pageIndex.set(pageIndex);
+  }
+
+  protected isBase64Image(src?: string): boolean {
+    return src?.startsWith('data:image/') ?? false;
+  }
+
 }

@@ -4,17 +4,21 @@ import { HeroTable } from './hero-table';
 import { Hero } from '../../models/hero.model';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { By } from '@angular/platform-browser';
+import { FRANCHISES } from '../../data/franchise.data';
 
 describe('HeroTable', () => {
   let component: HeroTable;
   let fixture: ComponentFixture<HeroTable>;
+
+  const dcFranchise = Object.values(FRANCHISES)[0];
+  const marvelFranchise = Object.values(FRANCHISES)[1];
 
   const heroes: Hero[] = [
     {
       id: 1,
       name: 'Superman',
       realName: 'Clark Kent',
-      franchise: 'DC Comics',
+      franchise: dcFranchise,
       description: 'The Man of Steel',
       superPowers: [
         {
@@ -37,7 +41,7 @@ describe('HeroTable', () => {
       id: 2,
       name: 'Batman',
       realName: 'Bruce Wayne',
-      franchise: 'DC Comics',
+      franchise: dcFranchise,
       description: 'The Dark Knight',
       superPowers: [
         {
@@ -55,7 +59,7 @@ describe('HeroTable', () => {
       id: 3,
       name: 'Spider-Man',
       realName: 'Peter Parker',
-      franchise: 'Marvel Comics',
+      franchise: marvelFranchise,
       description: 'Friendly neighborhood Spider-Man',
       superPowers: [],
       age: 22,
@@ -67,7 +71,7 @@ describe('HeroTable', () => {
       id: 4,
       name: 'Thor',
       realName: 'Thor Odinson',
-      franchise: 'Marvel Comics',
+      franchise: marvelFranchise,
       description: 'God of Thunder',
       superPowers: [],
       age: 1500,
@@ -79,7 +83,7 @@ describe('HeroTable', () => {
       id: 5,
       name: 'Iron Man',
       realName: 'Tony Stark',
-      franchise: 'Marvel Comics',
+      franchise: marvelFranchise,
       description: 'Genius billionaire',
       superPowers: [],
       age: 45,
@@ -91,7 +95,7 @@ describe('HeroTable', () => {
       id: 6,
       name: 'Wonder Woman',
       realName: 'Diana Prince',
-      franchise: 'DC Comics',
+      franchise: dcFranchise,
       description: 'Amazon warrior',
       superPowers: [],
       age: 800,
